@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../CSS/style1.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            
+            <h1><img src="../IMG/N_rouge.jpg" alt="" width="150px" height="100px" class="logo-n"><span class="logo-text">Catalogue</span></h1>
+        </div>
+        <div class="header-actions">
+            <div class="header-actions">
+                <div class="search-wrap">
+                    <input type="text" id="searchInput" placeholder="Rechercher une œuvre…" />
+                </div>
+                <button class="btn-admin" id="btnAdmin">🔐 Admin</button>  <!-- ← ajout -->
+            </div>
+        </div>
+    </header>
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">Tout</button>
+        <button class="filter-btn film" data-filter="film">🎬 Films</button>
+        <button class="filter-btn book" data-filter="book">📚 Livres</button>
+        <div class="ajouter">
+            <button class="btn-add" id="btnAdd">+ Ajouter</button>
+        </div>
+    </div>
+    <div class="grid" id="grid"></div>
+        <div class="overlay" id="overlayDetail">
+            <div class="modal">
+            <button class="modal-close" id="closeDetail">✕</button>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+    <div class="overlay" id="overlayDetail">
+        <div class="modal">
+            <button class="modal-close" id="closeDetail">✕</button>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+    <div class="overlay" id="overlayForm">
+        <div class="modal">
+            <button class="modal-close" id="closeForm">✕</button>
+            <div class="modal-title" id="formTitle">Ajouter une œuvre</div>
+            <div class="form-group">
+                <label>Type</label>
+                <select id="fType">
+                    <option value="film"><img src="../IMG/video.jpg" alt="video" width="100px" height="100px">Film</option>
+                    <option value="book"><img src="../IMG/livre.jpg" alt="livre" width="100px" height="100px"> Livre</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Titre</label>
+                <input type="text" id="fTitle" placeholder="Titre de l'œuvre" />
+            </div>
+            <div class="form-group">
+                <label>Image</label>
+                <input type="text" id="fImage" placeholder="../IMG/monfilm.jpg" />
+
+            </div>
+            <div class="form-group">
+                <label id="authorLabel">Réalisateur</label>
+                <input type="text" id="fAuthor" placeholder="Nom"/>
+            </div>
+            <div class="form-group">
+                <label>Année</label>
+                <input type="number" id="fYear" placeholder="ex: 2026" min="1800" max="2099"/>
+            </div>
+            <div class="form-group">
+                <label>Genre</label>
+                <input type="text" id="fGenre" placeholder="ex: Science-fiction" />
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="fDesc" placeholder="Résumé ou commentaire…"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Note</label>
+                <div class="star-picker" id="starPicker">
+                    <span data-val="1">★</span>
+                    <span data-val="2">★</span>
+                    <span data-val="3">★</span>
+                    <span data-val="4">★</span>
+                    <span data-val="5">★</span>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-cancel" id="cancelForm">Annuler</button>
+                    <button class="btn-primary" id="saveForm">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="../JS/app.js"></script>
+</body>
+</html>
